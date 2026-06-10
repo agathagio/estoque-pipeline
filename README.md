@@ -16,7 +16,7 @@ The ERP's full-inventory CSV goes in. Out comes a 5-tab xlsx workbook (`SUMARIO`
 |---|---|---|
 | Restock (reposição) | What should production make more of? | Current or permanent SKU with total stock at or below its per-type threshold, with 2+ sizes missing from the size run, or a permanent item below multiplier × threshold. Permanent items rank first. |
 | Transfer (transferência) | What should move from e-commerce to the store? | Binary rule: store has 0 of a size and online stock is 2+, move 1, keep at least 1 online. Reinforcement rule: store has 1 and online has 4+, move 1. |
-| Clearance (saldão) | What old stock needs a decision? | Old-collection SKUs split into healthy, attention (15+ days without a sale) and discontinue (60+ days without a sale, or 2 or fewer sizes left), sorted by value sitting in stock. |
+| Clearance (saldão) | What old stock needs a decision? | Old-collection SKUs split into healthy, attention (15+ days without a sale) and discontinue (more than 60 days without a sale, or 2 or fewer sizes left), sorted by value sitting in stock. |
 
 It also flags data-quality alerts: negative stock, and items with stock but no recorded sale ever.
 
@@ -54,10 +54,10 @@ The code keeps pt-BR domain terms on purpose: this was built in production in Br
 
 ```
 pip install -r requirements.txt
-python src/rotina_estoque.py tests/fixtures/sample_estoque_total.csv --config config.example.md --output-dir examples/ --data-execucao 2026-06-10
+python src/rotina_estoque.py tests/fixtures/sample_estoque_total.csv --config config.example.md --output-dir out/ --data-execucao 2026-06-10
 ```
 
-This writes `2026-06-10-rotina.xlsx` and `2026-06-10-rotina.md` to `examples/`, built from the synthetic fixture: 5 restock candidates, 5 suggested transfers, 4 old-collection SKUs classified for clearance, 3 alerts.
+This writes `2026-06-10-rotina.xlsx` and `2026-06-10-rotina.md` to `out/` (gitignored), built from the synthetic fixture: 5 restock candidates, 5 suggested transfers, 4 old-collection SKUs classified for clearance, 3 alerts.
 
 Run the test suite with:
 
@@ -79,6 +79,4 @@ See [examples/briefing-example.md](examples/briefing-example.md) for the briefin
 
 ---
 
-Built with Claude Code · part of my portfolio: `<site-url>`
-
-Português: [README.pt.md](README.pt.md)
+Built with Claude Code · Português: [README.pt.md](README.pt.md)

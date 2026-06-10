@@ -16,7 +16,7 @@ Entra o CSV de estoque total exportado do ERP. Sai uma planilha xlsx de 5 abas (
 |---|---|---|
 | Reposição | O que a produção deve fazer mais? | SKU vigente ou permanente com estoque total no limite por tipo ou abaixo dele, com 2+ tamanhos faltando na grade, ou item permanente abaixo de multiplicador × limite. Permanentes vêm primeiro no ranking. |
 | Transferência | O que deve sair do e-commerce para a loja? | Regra binária: loja com 0 de um tamanho e ecom com 2+, move 1, mantém pelo menos 1 no ecom. Regra de reforço: loja com 1 e ecom com 4+, move 1. |
-| Saldão | Que estoque antigo precisa de decisão? | SKUs de coleção antiga divididos em saudável, atenção (15+ dias sem venda) e descontinuar (60+ dias sem venda, ou 2 tamanhos ou menos restantes na grade), ordenados por valor parado. |
+| Saldão | Que estoque antigo precisa de decisão? | SKUs de coleção antiga divididos em saudável, atenção (15+ dias sem venda) e descontinuar (mais de 60 dias sem venda, ou 2 tamanhos ou menos restantes na grade), ordenados por valor parado. |
 
 Também sinaliza alertas de qualidade de dados: estoque negativo e itens com estoque mas sem nenhuma venda registrada.
 
@@ -43,10 +43,10 @@ O código mantém os termos de domínio em pt-BR de propósito, porque nasceu em
 
 ```
 pip install -r requirements.txt
-python src/rotina_estoque.py tests/fixtures/sample_estoque_total.csv --config config.example.md --output-dir examples/ --data-execucao 2026-06-10
+python src/rotina_estoque.py tests/fixtures/sample_estoque_total.csv --config config.example.md --output-dir out/ --data-execucao 2026-06-10
 ```
 
-Isso escreve `2026-06-10-rotina.xlsx` e `2026-06-10-rotina.md` em `examples/`, a partir da fixture sintética: 5 candidatos a reposição, 5 transferências sugeridas, 4 SKUs antigos classificados para saldão, 3 alertas.
+Isso escreve `2026-06-10-rotina.xlsx` e `2026-06-10-rotina.md` em `out/` (ignorado pelo git), a partir da fixture sintética: 5 candidatos a reposição, 5 transferências sugeridas, 4 SKUs antigos classificados para saldão, 3 alertas.
 
 Para rodar a suíte de testes:
 
@@ -68,6 +68,4 @@ Veja [examples/briefing-example.md](examples/briefing-example.md) com o briefing
 
 ---
 
-Construído com Claude Code · parte do meu portfolio: `<site-url>`
-
-English: [README.md](README.md)
+Feito com Claude Code · English: [README.md](README.md)
