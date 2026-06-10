@@ -65,7 +65,7 @@ Run the test suite with:
 python -m pytest tests/
 ```
 
-75 tests cover the loader, categorization, metrics, the three levers, config parsing, outputs and the orchestrator end to end.
+75 passing tests cover the loader, categorization, metrics, the three levers, config parsing, outputs and the orchestrator end to end.
 
 ## Design notes
 

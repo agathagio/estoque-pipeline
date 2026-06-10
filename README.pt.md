@@ -54,7 +54,7 @@ Para rodar a suíte de testes:
 python -m pytest tests/
 ```
 
-São 75 testes cobrindo o loader, a categorização, as métricas, as três alavancas, o parsing de config, os outputs e o orquestrador de ponta a ponta.
+São 75 testes passando, cobrindo o loader, a categorização, as métricas, as três alavancas, o parsing de config, os outputs e o orquestrador de ponta a ponta.
 
 ## Notas de design
 
