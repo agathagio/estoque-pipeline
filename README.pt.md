@@ -68,4 +68,4 @@ Veja [examples/briefing-example.md](examples/briefing-example.md) com o briefing
 
 ---
 
-Feito com Claude Code · Parte do [portfólio de Agatha Gioielli](https://portfolio-site.agathagioielli.workers.dev) · English: [README.md](README.md)
+Feito com Claude Code · Parte do [portfólio de Agatha Gioielli](https://www.agathagioielli.workers.dev) · English: [README.md](README.md)
