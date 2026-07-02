@@ -79,4 +79,4 @@ See [examples/briefing-example.md](examples/briefing-example.md) for the briefin
 
 ---
 
-Built with Claude Code · Português: [README.pt.md](README.pt.md)
+Built with Claude Code · Part of [Agatha Gioielli's portfolio](https://portfolio-site.agathagioielli.workers.dev) · Português: [README.pt.md](README.pt.md)
